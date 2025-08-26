@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1099 Worker Onboarding Form</title>
+    <!-- Use Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Custom styles for focus and shadow effects */
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6; /* Blue-500 */
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5); /* Blue-500 with alpha */
+        }
+        /* New background color for the form container */
+        .form-container {
+            background-color: #f5f3ff; /* Very light purple */
+        }
+
+        /* Hide the button and instructions when printing */
+        @media print {
+            .no-print {
+                display: none;
+            }
+            .form-container {
+                box-shadow: none;
+                transform: none;
+                border-radius: 0;
+                background-color: transparent;
+                padding: 0;
+                max-width: none;
+            }
+            /* Prevent form sections from being split across pages */
+            .space-y-4, .space-y-6 > div {
+                page-break-inside: avoid;
+            }
+            /* Adjust the layout for printing */
+            h1, p {
+                text-align: left;
+            }
+            .grid {
+                display: block;
+            }
+            .grid > div {
+                margin-bottom: 1rem;
+            }
+            .sm\:flex {
+                display: block;
+            }
+            .sm\:space-x-4 {
+                margin-left: 0;
+            }
+            .flex-1 {
+                width: 100%;
+            }
+            .border-b {
+                border-bottom: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Main form container with a nice card-like design -->
+    <div class="form-container p-8 sm:p-10 rounded-xl shadow-2xl w-full max-w-2xl transform transition-transform duration-300 hover:scale-[1.01]">
+        
+        <!-- Logo at the top of the form -->
+        <div class="flex justify-center mb-6 no-print">
+            <!-- Increased logo size from h-20 to h-28 -->
+            <img src="https://static.wixstatic.com/media/adb4ec_02a9c564d86d4246bc2ed62d00f90d9d~mv2.png" alt="HBC Semicons Logo" class="h-28 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/250x70/E2D9FF/6859B1?text=HBC+Semicons+Logo';">
+        </div>
+
+        <h1 class="text-3xl font-bold text-gray-900 mb-2 text-center">Welcome, 1099 Worker</h1>
+        <p class="text-gray-600 mb-8 text-center">Please fill out the form below with your information.</p>
+
+        <!-- The form itself. The action and enctype are now handled by JavaScript. -->
+        <form id="onboardingForm" class="space-y-6">
+
+            <!-- Personal & Business Information Section -->
+            <div class="space-y-4">
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Personal & Business Information</h2>
+
+                <!-- Full Name Field -->
+                <div>
+                    <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="John Doe"
+                        class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                </div>
+
+                <!-- Business Name Field -->
+                <div>
+                    <label for="businessName" class="block text-sm font-medium text-gray-700 mb-1">Business Name (optional)</label>
+                    <input type="text" id="businessName" name="businessName" placeholder="Doe Consulting LLC"
+                        class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                </div>
+
+                <!-- SSN or EIN Field -->
+                <div>
+                    <label for="taxId" class="block text-sm font-medium text-gray-700 mb-1">Social Security Number (SSN) or EIN</label>
+                    <input type="text" id="taxId" name="taxId" required placeholder="XXX-XX-XXXX or XX-XXXXXXX"
+                        class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                </div>
+            </div>
+
+            <!-- Business Address Section -->
+            <div class="space-y-4">
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Business Address</h2>
+
+                <!-- Street Address Field -->
+                <div>
+                    <label for="businessStreet" class="block text-sm font-medium text-gray-700 mb-1">Street Address</label>
+                    <input type="text" id="businessStreet" name="businessStreet" required placeholder="123 Business Blvd"
+                        class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                </div>
+
+                <!-- City, State, ZIP in a row -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- City Field -->
+                    <div>
+                        <label for="businessCity" class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                        <input type="text" id="businessCity" name="businessCity" required placeholder="Business Town"
+                            class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                    </div>
+                    <!-- State Field -->
+                    <div>
+                        <label for="businessState" class="block text-sm font-medium text-gray-700 mb-1">State</label>
+                        <input type="text" id="businessState" name="businessState" required placeholder="CA"
+                            class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                    </div>
+                    <!-- ZIP Code Field -->
+                    <div>
+                        <label for="businessZip" class="block text-sm font-medium text-gray-700 mb-1">ZIP Code</label>
+                        <input type="text" id="businessZip" name="businessZip" required placeholder="12345"
+                            class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mailing Address Section -->
+            <div class="space-y-4">
+                <div class="flex justify-between items-center border-b pb-2 mb-4">
+                    <h2 class="text-xl font-semibold text-gray-800">Mailing Address</h2>
+                    <!-- New button to copy address -->
+                    <button type="button" id="sameAsBusinessBtn"
+                        class="bg-gray-200 text-gray-700 text-sm font-medium py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors duration-300">
+                        Same as Business Address
+                    </button>
+                </div>
+
+                <!-- Street Address Field -->
+                <div>
+                    <label for="mailingStreet" class="block text-sm font-medium text-gray-700 mb-1">Street Address</label>
+                    <input type="text" id="mailingStreet" name="mailingStreet" required placeholder="1234 Main St"
+                        class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                </div>
+
+                <!-- City, State, ZIP in a row -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- City Field -->
+                    <div>
+                        <label for="mailingCity" class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                        <input type="text" id="mailingCity" name="mailingCity" required placeholder="Anytown"
+                            class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                    </div>
+                    <!-- State Field -->
+                    <div>
+                        <label for="mailingState" class="block text-sm font-medium text-gray-700 mb-1">State</label>
+                        <input type="text" id="mailingState" name="mailingState" required placeholder="CA"
+                            class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                    </div>
+                    <!-- ZIP Code Field -->
+                    <div>
+                        <label for="mailingZip" class="block text-sm font-medium text-gray-700 mb-1">ZIP Code</label>
+                        <input type="text" id="mailingZip" name="mailingZip" required placeholder="12345"
+                            class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information Section -->
+            <div class="space-y-4">
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Contact Information</h2>
+                <div class="sm:flex sm:space-x-4 space-y-4 sm:space-y-0">
+                    <!-- Email Field -->
+                    <div class="flex-1">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="johndoe@example.com"
+                            class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                    </div>
+
+                    <!-- Phone Number Field -->
+                    <div class="flex-1">
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890"
+                            class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bank Details Section -->
+            <div class="space-y-4">
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Bank Details for Direct Deposit</h2>
+                
+                <!-- Bank Name Field -->
+                <div>
+                    <label for="bankName" class="block text-sm font-medium text-gray-700 mb-1">Bank Name</label>
+                    <input type="text" id="bankName" name="bankName" required placeholder="e.g., Bank of America"
+                        class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                </div>
+
+                <!-- Bank Address Field -->
+                <div>
+                    <label for="bankAddress" class="block text-sm font-medium text-gray-700 mb-1">Bank Address</label>
+                    <input type="text" id="bankAddress" name="bankAddress" required placeholder="123 Bank Street"
+                        class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                </div>
+                
+                <!-- Account Number Field -->
+                <div>
+                    <label for="accountNumber" class="block text-sm font-medium text-gray-700 mb-1">Account Number</label>
+                    <input type="text" id="accountNumber" name="accountNumber" required placeholder="e.g., 123456789"
+                        class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                </div>
+                
+                <!-- Routing Number Field -->
+                <div>
+                    <label for="routingNumber" class="block text-sm font-medium text-gray-700 mb-1">Routing/ABA Number</label>
+                    <input type="text" id="routingNumber" name="routingNumber" required placeholder="e.g., 012345678"
+                        class="form-input w-full p-3 rounded-lg border border-gray-300 transition-colors focus:border-blue-500">
+                </div>
+            </div>
+
+            <!-- Buttons for user actions -->
+            <div class="no-print space-y-4">
+                <!-- Save as PDF Button -->
+                <div>
+                    <p class="mb-2 text-sm text-gray-600 font-bold">1. Save as PDF</p>
+                    <button type="button" onclick="window.print()"
+                        class="w-full bg-[#6859B1] text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-purple-700 transition-colors duration-300 ease-in-out transform hover:scale-105">
+                        Save as PDF
+                    </button>
+                </div>
+                
+                <!-- Send Email Button -->
+                <div>
+                    <p class="mb-2 text-sm text-gray-600 font-bold">2. Send Email to Team</p>
+                    <a href="mailto:eldad.a.shahar@hbc-semicons.com,alona@hb-safety.co.il?subject=Completed 1099 Worker Onboarding Form&body=Hello,%0A%0AAttached is the completed 1099 Worker Onboarding Form.%0A%0AThank you,%0A[Your Name]"
+                       class="block w-full text-center bg-[#00B4B0] text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300 ease-in-out transform hover:scale-105">
+                        Send Email to This Emailing List
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Get the "Same as Business Address" button
+        const sameAsBusinessBtn = document.getElementById('sameAsBusinessBtn');
+
+        // Get the input fields for both addresses
+        const businessStreet = document.getElementById('businessStreet');
+        const businessCity = document.getElementById('businessCity');
+        const businessState = document.getElementById('businessState');
+        const businessZip = document.getElementById('businessZip');
+        
+        const mailingStreet = document.getElementById('mailingStreet');
+        const mailingCity = document.getElementById('mailingCity');
+        const mailingState = document.getElementById('mailingState');
+        const mailingZip = document.getElementById('mailingZip');
+
+        // Add a click event listener to the button
+        sameAsBusinessBtn.addEventListener('click', function() {
+            // Copy the values from the business address fields to the mailing address fields
+            mailingStreet.value = businessStreet.value;
+            mailingCity.value = businessCity.value;
+            mailingState.value = businessState.value;
+            mailingZip.value = businessZip.value;
+        });
+
+    </script>
+
+</body>
+</html>
